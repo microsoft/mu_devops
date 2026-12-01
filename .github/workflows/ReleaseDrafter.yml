@@ -49,7 +49,7 @@ jobs:
     steps:
       - name: Generate Token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.MU_ACCESS_APP_ID }}
           private-key: ${{ secrets.MU_ACCESS_APP_PRIVATE_KEY }}
@@ -80,7 +80,7 @@ jobs:
       - name: Build a ${{ env.latest_mu_branch }} Draft
         if: ${{ startsWith(github.ref, env.latest_mu_branch_full) }}
         id: update_draft_n
-        uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7.10.0
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           # Note: Path is relative to .github/
           config-name: release-draft-config-n.yml
@@ -89,7 +89,7 @@ jobs:
       - name: Build a ${{ env.previous_mu_branch }} Draft
         if: ${{ startsWith(github.ref, env.previous_mu_branch_full) }}
         id: update_draft_n_1
-        uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7.10.0
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           # Note: Path is relative to .github/
           config-name: release-draft-config-n-1.yml
@@ -98,7 +98,7 @@ jobs:
       - name: Build the New Release Draft
         if: ${{ !startsWith(github.ref, 'refs/heads/release') }}
         id: update_draft_non_release
-        uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7.10.0
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           # Note: Path is relative to .github/
           config-name: release-draft-config.yml
