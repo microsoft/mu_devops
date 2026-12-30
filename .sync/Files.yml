@@ -495,7 +495,6 @@ group:
       microsoft/mu_rust_hid
       microsoft/mu_tiano_platforms
       microsoft/secureboot_objects
-      microsoft/mu_crypto_release
 
 
 # Leaf Workflow - Release Draft
